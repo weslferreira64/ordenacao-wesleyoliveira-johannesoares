@@ -1,5 +1,18 @@
 #include "../algoritmos.h"
 
 void selectionSort(int v[], int n, Metricas *m) {
-    (void)v; (void)n; (void)m;  /* TODO */
+    for (int i = 0; i < n - 1; i++) {
+        int menor = 1;
+        for ( int j = i + 1; j < n; j++) {
+            m->comparacoes++;
+            if (v[j] < v[menor])
+            menor = j; 
+        }
+        if (menor != i) {
+            int tmp = v[i];
+            v[i]= v[menor];
+            v[menor] = tmp;
+            m->trocas++;
+        }
+    }
 }
