@@ -2,7 +2,7 @@
 
 void selectionSort(int v[], int n, Metricas *m) {
     for (int i = 0; i < n - 1; i++) {
-        int menor = 1;
+        int menor = i;
         for ( int j = i + 1; j < n; j++) {
             m->comparacoes++;
             if (v[j] < v[menor])
