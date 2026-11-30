@@ -14,6 +14,8 @@
 | "Conferir tests/test_basic.c contra o tutorial do professor" | Apontou que a assinatura de testaMetricas diferia da do tutorial e que faltavam os casos da seção 4.4 (n=2, iguais, vetores grandes) | Alinhamos a assinatura, acrescentamos testaGrandes e os casos, e rodamos make test até todos darem PASSOU
 | "Conferir bubble.c e main.c contra o tutorial" | Confirmou que a lógica e a contagem de métricas batem com a seção 2.2 e com a 1.7 | Simulamos {5,1,4,2,8} à mão (9 comparações, 4 trocas) e rodamos ./sort_main 5000 bubble |
 | "Erro missing separator no make" | Identificou que as linhas de comando do Makefile estavam com espaços no lugar de TAB | Trocamos a indentação por TAB e rodamos make test de novo|
+| Implementar o Merge Sort (seção 4.1) | A função intercala; mergeSort e ordena seguem o pseudocódigo do professor, traduzido para C com ajuda da IA | Compilamos sem warnings, testamos com make test, conferimos as métricas com n=10 (24 comparações, 34 movimentações) e n=50000, e pedimos a explicação linha a linha da intercala |
+
 
 ## Validação & Domínio
 - [ ] Compilamos e rodamos todo código gerado ou sugerido
