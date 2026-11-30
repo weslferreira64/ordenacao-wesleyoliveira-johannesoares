@@ -22,6 +22,8 @@
 | "Como executar cada ordenação cinco vezes e calcular o tempo médio?" | Explicação sobre copiar o vetor original, zerar as métricas, utilizar `clock()` e calcular a média dos tempos. | Implementamos cinco repetições, mantendo a cópia do vetor fora da medição do tempo de ordenação. |
 | "Como registrar as comparações, trocas e o tempo de execução no resultado do benchmark?" | Orientação sobre o uso da estrutura `Metricas` e a impressão dos resultados em formato CSV. | Utilizamos as métricas coletadas durante uma execução e imprimimos os resultados com os campos definidos no cabeçalho. |
 
+| "Explique passo a passo o funcionamento e a implementação do Heap Sort." | Explicação sobre max-heap, operação de peneiramento (`heapify`), funcionamento do Heap Sort e contagem de comparações e trocas, acompanhada de exemplos de código. | Analisamos os exemplos e identificamos erros de digitação durante a implementação, como índices incorretos. Corrigimos os problemas, executamos `make clean` e `make test` e verificamos que os 13 testes do Heap Sort passaram. |
+| "Como resolver o conflito de merge no arquivo `test_basic.c`?" | Explicação sobre as marcações de conflito do Git e orientação para analisar e preservar as alterações necessárias de cada parte. | Analisamos o conflito, mantivemos as alterações referentes ao Heap Sort, Merge Sort e Quick Sort e executamos `make test`, sem falhas nos testes antes do push. |
 
 ## Validação & Domínio
 - [ ] Compilamos e rodamos todo código gerado ou sugerido
