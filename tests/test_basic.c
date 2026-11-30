@@ -106,7 +106,6 @@ int main(void) {
     testaAlgoritmo("bubble", bubbleSort);
     testaMetricas("bubble", "{5,1,4,2,8}", bubbleSort, base, 5, 9, 4);
     testaMetricas("bubble", "ordenado", bubbleSort, ordenado, 5, 4, 0);
-    testaAlgoritmo("merge", mergeSort);
     testaAlgoritmo("selection", selectionSort);
     testaMetricas("selection", "{5,1,4,2,8}", selectionSort, base,     5, 10, 2);
     testaMetricas("selection", "ordenado",    selectionSort, ordenado, 5, 10, 0);
@@ -114,6 +113,10 @@ int main(void) {
     testaMetricas("insertion", "{5,1,4,2,8}", insertionSort, base,     5, 7, 4);
     testaMetricas("insertion", "ordenado",    insertionSort, ordenado, 5, 4, 0);
     testaAlgoritmo("heap", heapSort);
+    testaAlgoritmo("merge", mergeSort);
+    testaAlgoritmo("quick", quickSort);
+    /* TODO: adicione aqui as chamadas dos demais algoritmos, à medida que os implementar */
+
     if (falhas > 0) {
         printf("\n%d teste(s) falharam\n", falhas);
         return 1;               /* código de saída != 0: o make test também falha */
