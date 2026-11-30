@@ -1,7 +1,7 @@
 # Uso de Ferramentas de IA no Projeto
 
 ## Ferramentas Utilizadas
-- [ ] ChatGPT
+- [x] ChatGPT
 - [ ] GitHub Copilot
 - [x] Claude
 - [x] Gemini
@@ -15,6 +15,12 @@
 | "Conferir bubble.c e main.c contra o tutorial" | Confirmou que a lógica e a contagem de métricas batem com a seção 2.2 e com a 1.7 | Simulamos {5,1,4,2,8} à mão (9 comparações, 4 trocas) e rodamos ./sort_main 5000 bubble |
 | "Erro missing separator no make" | Identificou que as linhas de comando do Makefile estavam com espaços no lugar de TAB | Trocamos a indentação por TAB e rodamos make test de novo|
 | Implementar o Merge Sort (seção 4.1) | A função intercala; mergeSort e ordena seguem o pseudocódigo do professor, traduzido para C com ajuda da IA | Compilamos sem warnings, testamos com make test, conferimos as métricas com n=10 (24 comparações, 34 movimentações) e n=50000, e pedimos a explicação linha a linha da intercala |
+| "Analise o esqueleto de `bench.c` e nos oriente sobre como implementar os itens pendentes, sem fugir da estrutura proposta." | Explicações sobre a organização do benchmark e o preenchimento das partes indicadas como TODO. | Mantivemos a estrutura original do roteiro, preenchendo apenas os pontos pendentes. |
+| "Como devemos cadastrar os seis algoritmos de ordenação no benchmark?" | Orientação sobre o uso de ponteiros para funções (`SortFn`) e da estrutura `Algoritmo`, com nome, função e indicação de algoritmo avançado. | Utilizamos a estrutura para cadastrar Bubble Sort, Selection Sort, Insertion Sort, Merge Sort, Quick Sort e Heap Sort. |
+| "Como gerar vetores aleatórios, crescentes e decrescentes para os testes?" | Explicação sobre a função `geraEntrada()` e as diferentes formas de preencher os vetores. | Implementamos a geração dos três tipos de entrada e verificamos se cada tipo correspondia ao solicitado. |
+| "Como organizar os testes para executar os algoritmos com diferentes tamanhos de entrada?" | Orientação sobre a utilização de laços de repetição para percorrer algoritmos, tipos de entrada e tamanhos de vetores. | Utilizamos os tamanhos definidos no roteiro e configuramos a execução dos algoritmos básicos e avançados conforme suas restrições. |
+| "Como executar cada ordenação cinco vezes e calcular o tempo médio?" | Explicação sobre copiar o vetor original, zerar as métricas, utilizar `clock()` e calcular a média dos tempos. | Implementamos cinco repetições, mantendo a cópia do vetor fora da medição do tempo de ordenação. |
+| "Como registrar as comparações, trocas e o tempo de execução no resultado do benchmark?" | Orientação sobre o uso da estrutura `Metricas` e a impressão dos resultados em formato CSV. | Utilizamos as métricas coletadas durante uma execução e imprimimos os resultados com os campos definidos no cabeçalho. |
 
 
 ## Validação & Domínio
