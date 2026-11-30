@@ -113,8 +113,7 @@ int main(void) {
     testaAlgoritmo("insertion", insertionSort);
     testaMetricas("insertion", "{5,1,4,2,8}", insertionSort, base,     5, 7, 4);
     testaMetricas("insertion", "ordenado",    insertionSort, ordenado, 5, 4, 0);
-    /* TODO: adicione aqui as chamadas dos demais algoritmos, à medida que os implementar */
-
+    testaAlgoritmo("heap", heapSort);
     if (falhas > 0) {
         printf("\n%d teste(s) falharam\n", falhas);
         return 1;               /* código de saída != 0: o make test também falha */
