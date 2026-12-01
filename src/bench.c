@@ -1,3 +1,4 @@
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -9,7 +10,7 @@ typedef void (*SortFn)(int[], int, Metricas *);
 typedef struct {
     const char *nome;
     SortFn fn;
-    int avancado; 
+    int avancado;
 } Algoritmo;
 
 static void geraEntrada(int v[], int n, const char *tipo) {
@@ -56,22 +57,25 @@ int main(void) {
 
     printf("algoritmo,tipo,n,tempo_ms,comparacoes,trocas\n");
 
-    for (int a = 0; a < 6; a++) {
-        for (int t = 0; t < 3; t++) {
-            for (int s = 0; s < 5; s++) {
+    for (int t = 0; t < 3; t++) {
+        for (int s = 0; s < 5; s++) {
 
-                int n = tamanhos[s];
+            int n = tamanhos[s];
+
+            int *original = malloc(n * sizeof(int));
+
+            if (original == NULL) {
+                fprintf(stderr, "Erro ao alocar memória.\n");
+                return 1;
+            }
+
+            geraEntrada(original, n, tipos[t]);
+
+            for (int a = 0; a < 6; a++) {
 
                 /* Pular n = 500000 nos algoritmos básicos */
                 if (algs[a].avancado == 0 && n == 500000) {
                     continue;
-                }
-
-                int *original = malloc(n * sizeof(int));
-
-                if (original == NULL) {
-                    fprintf(stderr, "Erro ao alocar memória.\n");
-                    return 1;
                 }
 
                 int *v = malloc(n * sizeof(int));
@@ -82,9 +86,8 @@ int main(void) {
                     return 1;
                 }
 
-                geraEntrada(original, n, tipos[t]);
                 double tempoTotal = 0.0;
-                Metricas m;
+                Metricas m = {0, 0};
 
                 for (int r = 0; r < REPS; r++) {
                     memcpy(v, original, n * sizeof(int));
@@ -95,23 +98,27 @@ int main(void) {
                     clock_t inicio = clock();
                     algs[a].fn(v, n, &m);
                     clock_t fim = clock();
-                    double tempo = ((double)(fim - inicio) / CLOCKS_PER_SEC) * 1000.0;
-                    tempoTotal += tempo;
 
+                    double tempo =
+                        ((double)(fim - inicio) / CLOCKS_PER_SEC) * 1000.0;
+
+                    tempoTotal += tempo;
                 }
 
                 double tempoMedio = tempoTotal / REPS;
+
                 printf("%s,%s,%d,%.6f,%lu,%lu\n",
-                algs[a].nome,
-                tipos[t],
-                n,
-                tempoMedio,
-                m.comparacoes,
-                m.trocas);
+                       algs[a].nome,
+                       tipos[t],
+                       n,
+                       tempoMedio,
+                       m.comparacoes,
+                       m.trocas);
 
                 free(v);
-                free(original);
             }
+
+            free(original);
         }
     }
 
