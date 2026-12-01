@@ -30,7 +30,7 @@ O projeto contempla seis algoritmos de ordenação:
 ## 3. Estrutura do projeto
 
 ```text
-ordenacao-<dupla>/
+ordenacao-wesleyoliveira-johannesoares/
 ├── README.md                  # Instruções de build, membros e links
 ├── Makefile                   # Construído ao longo das etapas
 ├── .gitignore
