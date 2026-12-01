@@ -1,0 +1,42 @@
+        -:    0:Source:src/avancados/quick.c
+        -:    1:#include "../algoritmos.h"
+        -:    2:
+   223718:    3:static void troca(int v[], int a, int b, Metricas *m) {
+   223718:    4:    if (a == b)
+    70353:    5:        return;
+   153365:    6:    int aux = v[a];
+   153365:    7:    v[a] = v[b];
+   153365:    8:    v[b] = aux;
+   153365:    9:    m->trocas++;
+        -:   10:}
+        -:   11:
+    19580:   12:static int particiona(int v[], int baixo, int alto, Metricas *m) {
+    19580:   13:    int meio = baixo + (alto - baixo) / 2;
+    19580:   14:    troca(v, meio, alto, m);
+    19580:   15:    int pivo = v[alto];
+        -:   16:
+    19580:   17:    int i = baixo;                      /* v[baixo..i-1] só tem valores < pivô */
+   408480:   18:    for (int j = baixo; j < alto; j++) {
+   388900:   19:        m->comparacoes++;               /* compara um valor do vetor com o pivô */
+   388900:   20:        if (v[j] < pivo) {
+   184558:   21:            troca(v, i, j, m);
+   184558:   22:            i++;
+        -:   23:        }
+        -:   24:    }
+    19580:   25:    troca(v, i, alto, m);               /* pivô na posição final */
+    19580:   26:    return i;
+        -:   27:}
+        -:   28:
+    39171:   29:static void ordena(int v[], int baixo, int alto, Metricas *m) {
+    39171:   30:    if (baixo >= alto)
+    19591:   31:        return;
+    19580:   32:    int p = particiona(v, baixo, alto, m);
+    19580:   33:    ordena(v, baixo, p - 1, m);
+    19580:   34:    ordena(v, p + 1, alto, m);
+        -:   35:}
+        -:   36:
+       13:   37:void quickSort(int v[], int n, Metricas *m) {
+       13:   38:    if (n < 2)
+        2:   39:        return;
+       11:   40:    ordena(v, 0, n - 1, m);
+        -:   41:}

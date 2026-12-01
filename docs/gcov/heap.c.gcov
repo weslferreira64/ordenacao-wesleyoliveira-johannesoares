@@ -1,0 +1,36 @@
+        -:    0:Source:src/avancados/heap.c
+        -:    1:#include "../algoritmos.h"
+        -:    2:
+    45043:    3:static void peneirar(int v[], int n, int i, Metricas *m){
+   342819:    4:    while (1) {
+   387862:    5:        int filho = 2 * i + 1;
+   387862:    6:        if (filho>= n) break;
+        -:    7:
+   353372:    8:        if (filho + 1 < n) {
+   353182:    9:            m->comparacoes++;
+   353182:   10:            if (v[filho + 1] > v[filho]) filho ++;
+        -:   11:        }
+   353372:   12:    m->comparacoes++;
+   353372:   13:    if (v[filho] <= v[i]) break;
+        -:   14:
+   342819:   15:    int tmp = v[i];
+   342819:   16:    v[i] = v[filho];
+   342819:   17:    v[filho] = tmp;
+   342819:   18:    m->trocas++;
+        -:   19:
+   342819:   20:    i = filho;
+        -:   21:    }
+    45043:   22:}
+        -:   23:
+       13:   24:void heapSort(int v[], int n, Metricas *m) {
+    15030:   25:    for (int i = n / 2 - 1; i >= 0; i--)
+    15017:   26:       peneirar(v, n, i, m);
+    30039:   27:    for (int fim = n - 1; fim > 0; fim--) {
+    30026:   28:        int tmp = v[0];
+    30026:   29:        v[0] = v[fim];
+    30026:   30:        v[fim] = tmp;
+    30026:   31:        m->trocas ++;
+        -:   32:
+    30026:   33:        peneirar(v, fim, 0, m);
+        -:   34:    }
+       13:   35:}
