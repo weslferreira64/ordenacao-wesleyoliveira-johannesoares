@@ -132,17 +132,38 @@ Isso ajuda a explicar por que, mesmo apresentando quantidades semelhantes de com
 
 ## 4. Resultados que NÃO bateram com a teoria
 
-**[PENDENTE]** Registrar cada desvio com uma hipótese. Ideias a investigar, do tutorial:
+Embora os resultados tenham apresentado, em geral, comportamento compatível com as complexidades teóricas, algumas diferenças foram observadas entre o crescimento esperado e os tempos medidos.
 
-- Um algoritmo O(n log n) mais lento que outro com a mesma complexidade (constantes, cache, alocação). Ex.: Quick × Heap: comparar as comparações e as trocas de cada um no CSV.
-- Razão de tempos fora do esperado (ex.: Bubble aleatório perto de 33× em vez de 25×): hipóteses sobre padrão de desvios do `if` e cache; testar uma, se possível.
-- Tempo do Quick em entrada ordenada (depende do pivô).
-- Por que o Insertion, sendo O(n²), perde do Merge já com n = 1.000, e mesmo assim é usado como parte de ordenações reais.
+Crescimento do Bubble Sort com entrada aleatória
 
-Observações anotadas durante o trabalho (preencher à medida que surgirem):
+O Bubble Sort apresentou um crescimento de 33,32 vezes no tempo de execução ao passar de 10.000 para 50.000 elementos em entradas aleatórias. Esse resultado ficou acima das aproximadamente 25 vezes esperadas para um algoritmo de complexidade O(n²).
 
-- ...
+Entretanto, as comparações e movimentações cresceram em proporções próximas de 25 vezes. Isso indica que o desvio ocorreu principalmente no tempo de execução, podendo estar relacionado a fatores do ambiente de teste, como variações de processamento, memória e precisão da medição. Portanto, não é possível atribuir essa diferença a uma causa específica apenas com os dados obtidos.
+
+Crescimento do Quick Sort com entrada decrescente
+
+No Quick Sort com entrada decrescente, o tempo de execução aumentou 3,70 vezes entre 10.000 e 50.000 elementos, enquanto as comparações cresceram aproximadamente seis vezes.
+
+Essa diferença pode estar relacionada à influência de fatores de execução e à baixa duração absoluta das medições, especialmente para algoritmos rápidos. Como os tempos registrados são inferiores a um milissegundo nos dois tamanhos, pequenas variações podem influenciar significativamente a proporção calculada.
+
+Diferenças de desempenho entre algoritmos O(n log n)
+
+Mesmo apresentando a mesma complexidade assintótica, Merge Sort, Quick Sort e Heap Sort tiveram tempos diferentes. Nos testes com 500.000 elementos, o Quick Sort foi o mais rápido nos três tipos de entrada, enquanto o Heap Sort apresentou os maiores tempos.
+
+Uma possível explicação está nas diferenças de implementação e nos custos envolvidos em cada algoritmo. O Quick Sort realiza a ordenação diretamente no vetor, sem precisar de um vetor auxiliar para armazenar os elementos durante a partição. O Merge Sort utiliza memória auxiliar para a intercalação, enquanto o Heap Sort realiza operações de acesso e reorganização da estrutura de heap.
+
+Essas características podem influenciar o desempenho prático, mesmo quando os algoritmos possuem a mesma ordem de complexidade. Assim, a complexidade assintótica não determina, isoladamente, qual algoritmo será mais rápido em uma situação específica.
 
 ## 5. Conclusões
 
-**[PENDENTE]** Melhor algoritmo por cenário, o que bateu e o que não bateu com a teoria, e dificuldades.
+A realização dos experimentos permitiu comparar o desempenho dos seis algoritmos de ordenação implementados, considerando diferentes tamanhos e tipos de entrada.
+
+De modo geral, os resultados confirmaram as expectativas teóricas. Os algoritmos Bubble Sort, Selection Sort e Insertion Sort apresentaram comportamento quadrático nos casos em que precisam realizar maior quantidade de operações. O Insertion Sort e o Bubble Sort, entretanto, demonstraram melhor desempenho em entradas já ordenadas, devido às características de suas implementações. Entre os algoritmos avançados, Merge Sort, Quick Sort e Heap Sort apresentaram desempenho compatível com a complexidade O(n log n) na maior parte dos experimentos.
+
+Considerando os resultados obtidos, o Quick Sort apresentou o melhor desempenho entre os algoritmos avançados nos três tipos de entrada com 500.000 elementos. Já o Heap Sort apresentou os maiores tempos nesse cenário. Para entradas pequenas ou já ordenadas, o Insertion Sort também demonstrou vantagens, especialmente pela simplicidade e pela ausência de movimentações desnecessárias no melhor caso.
+
+Algumas diferenças entre os tempos medidos e o crescimento teórico foram observadas, como no Bubble Sort com entrada aleatória e no Quick Sort com entrada decrescente. Essas diferenças podem estar relacionadas a fatores do ambiente de execução e às limitações das medições, não representando necessariamente uma contradição da complexidade teórica.
+
+Durante o desenvolvimento, algumas dificuldades envolveram a implementação da contagem de comparações e movimentações, a padronização das métricas entre os algoritmos e a realização dos experimentos com entradas de tamanhos diferentes. A utilização de um benchmark automatizado e de arquivos CSV ajudou a organizar os resultados e facilitou a comparação.
+
+Conclui-se que a escolha de um algoritmo de ordenação deve considerar não apenas sua complexidade teórica, mas também o tamanho da entrada, sua organização inicial, o consumo de memória e as características da implementação.
