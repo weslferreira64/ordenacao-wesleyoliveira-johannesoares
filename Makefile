@@ -20,7 +20,7 @@ BENCH_TARGET = bench_exec
 
 OBJS = $(SRCS:.c=.o)
 TEST_OBJS = $(TEST_SRCS:.c=.o)
-ALL_OBJS = $(sort $(OBJS) $(TEST_OBJS))
+ALL_OBJS = $(sort $(OBJS) $(TEST_OBJS) $(BENCH_OBJS))
 
 TARGET = sort_main
 TEST_TARGET = test_basic
