@@ -1,3 +1,4 @@
+.DEFAULT_GOAL := all
 CC = gcc
 WARN = -Wall -Wextra -std=c11
 CFLAGS = $(WARN) -O2
@@ -43,7 +44,9 @@ test: $(TEST_TARGET)
 	./$(TEST_TARGET)
 
 bench: $(BENCH_TARGET)
-	./$(BENCH_TARGET)
+	./$(BENCH_TARGET) > docs/resultados.csv.tmp
+	mv docs/resultados.csv.tmp docs/resultados.csv
+	cat docs/resultados.csv
 
 # Cobertura: recompila tudo sem otimização e com instrumentação (CFLAGS substituído).
 # Ao final, remove os objetos instrumentados para não contaminar o próximo 'make'.
