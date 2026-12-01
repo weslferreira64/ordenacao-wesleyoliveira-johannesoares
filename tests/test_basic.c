@@ -115,7 +115,7 @@ int main(void) {
     testaAlgoritmo("heap", heapSort);
     testaAlgoritmo("merge", mergeSort);
     testaAlgoritmo("quick", quickSort);
-    /* TODO: adicione aqui as chamadas dos demais algoritmos, à medida que os implementar */
+    
 
     if (falhas > 0) {
         printf("\n%d teste(s) falharam\n", falhas);
