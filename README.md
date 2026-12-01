@@ -168,7 +168,7 @@ Os resultados e as análises complementares do projeto estão organizados no dir
 - **[Análise experimental](docs/analise.md):** compara os resultados obtidos com as expectativas teóricas de complexidade.
 - **[Relatório de cobertura](docs/cobertura.md):** apresenta os resultados da análise de cobertura realizada com GCOV.
 - **[Relatório de profiling](docs/perfil.md):** interpreta os dados de desempenho obtidos com GPROF.
-- **[Relatório do Cppcheck](docs/cppcheck.md):** apresenta os apontamentos da análise estática, as correções realizadas e os itens mantidos.
+- **[Relatório do Cppcheck](docs/cppcheck.md):** apresenta a configuração e os resultados da análise estática do código-fonte.
 - **[Uso de ferramentas de IA](docs/uso-ia.md):** documenta as interações com ferramentas de inteligência artificial e a validação das orientações utilizadas.
 
 ## 11. Considerações finais
