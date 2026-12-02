@@ -31,9 +31,11 @@
 | "Orientar a conferência dos resultados produzidos pelo benchmark, verificando a organização do arquivo CSV, a quantidade de registros e a consistência dos dados gerados." | Sugeriu procedimentos para verificar a estrutura do arquivo, a quantidade de linhas, o número de colunas e a correspondência entre os dados experimentais e a documentação. | Executamos comandos de verificação no terminal e conferimos o arquivo `docs/resultados.csv`, que apresentou 82 linhas, incluindo o cabeçalho, e seis colunas por registro. |
 
 ## Validação & Domínio
-- [ ] Compilamos e rodamos todo código gerado ou sugerido
-- [ ] Todos conseguem explicar o funcionamento de cada algoritmo em 2 minutos
-- [ ] Não submetemos blocos inteiros sem revisão linha a linha
+- [x] Compilamos e rodamos todo código gerado ou sugerido
+- [x] Todos conseguem explicar o funcionamento de cada algoritmo em 2 minutos
+- [x] Não submetemos blocos inteiros sem revisão linha a linha
 
 ## Reflexão Final (3-5 linhas)
-(Descreva onde a IA ajudou, onde atrapalhou, e o que a dupla aprendeu ao questionar as respostas.)
+## Reflexão Final
+
+A IA ajudou na implementação dos algoritmos, na correção de erros e na realização das análises do projeto. Algumas sugestões precisaram ser adaptadas, pois nem todas funcionaram no ambiente utilizado ou seguiram exatamente o roteiro do professor. Aprendemos a questionar as respostas, comparar com o material da disciplina e validar as alterações por meio de testes. Concluímos que a IA é uma ferramenta de apoio, mas a compreensão e a responsabilidade pelo código são da dupla.
