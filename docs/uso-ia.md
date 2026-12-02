@@ -38,9 +38,11 @@
 | "Como fazer o commit e publicar os resultados do Cppcheck no GitHub?" | Orientação para adicionar somente os arquivos da etapa, validar com git diff --cached --check, conferir o status e realizar o commit e o push. | Criamos o commit f65d8a1 docs: registra análise estática com cppcheck e publicamos com sucesso na branch main. |
 
 ## Validação & Domínio
-- [ ] Compilamos e rodamos todo código gerado ou sugerido
-- [ ] Todos conseguem explicar o funcionamento de cada algoritmo em 2 minutos
-- [ ] Não submetemos blocos inteiros sem revisão linha a linha
+- [x] Compilamos e rodamos todo código gerado ou sugerido
+- [x] Todos conseguem explicar o funcionamento de cada algoritmo em 2 minutos
+- [x] Não submetemos blocos inteiros sem revisão linha a linha
 
 ## Reflexão Final (3-5 linhas)
-(Descreva onde a IA ajudou, onde atrapalhou, e o que a dupla aprendeu ao questionar as respostas.)
+## Reflexão Final
+
+A IA ajudou na implementação dos algoritmos, na correção de erros e na realização das análises do projeto. Algumas sugestões precisaram ser adaptadas, pois nem todas funcionaram no ambiente utilizado ou seguiram exatamente o roteiro do professor. Aprendemos a questionar as respostas, comparar com o material da disciplina e validar as alterações por meio de testes. Concluímos que a IA é uma ferramenta de apoio, mas a compreensão e a responsabilidade pelo código são da dupla.
