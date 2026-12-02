@@ -44,7 +44,6 @@
 - [x] Todos conseguem explicar o funcionamento de cada algoritmo em 2 minutos
 - [x] Não submetemos blocos inteiros sem revisão linha a linha
 
-## Reflexão Final (3-5 linhas)
 ## Reflexão Final
 
 A IA ajudou na implementação dos algoritmos, na correção de erros e na realização das análises do projeto. Algumas sugestões precisaram ser adaptadas, pois nem todas funcionaram no ambiente utilizado ou seguiram exatamente o roteiro do professor. Aprendemos a questionar as respostas, comparar com o material da disciplina e validar as alterações por meio de testes. Concluímos que a IA é uma ferramenta de apoio, mas a compreensão e a responsabilidade pelo código são da dupla.
